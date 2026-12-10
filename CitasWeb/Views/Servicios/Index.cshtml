@@ -1,0 +1,37 @@
+@model Servicio
+@{
+    ViewData["Title"] = "Servicios";
+    var servicios = (IReadOnlyList<Servicio>)ViewBag.Servicios;
+}
+
+<div class="mb-4"><h1 class="h2 mb-1">Servicios</h1><p class="text-secondary mb-0">Configura los servicios disponibles.</p></div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="card border-0 shadow-sm"><div class="card-body">
+            <h2 class="h5 mb-3">Nuevo servicio</h2>
+            <form asp-action="Crear" method="post">
+                <div class="mb-3"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Precio" class="form-label"></label><input asp-for="Precio" class="form-control" type="number" min="0.01" step="0.01" /><span asp-validation-for="Precio" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="DuracionMinutos" class="form-label">Duración (minutos)</label><input asp-for="DuracionMinutos" class="form-control" type="number" min="1" /><span asp-validation-for="DuracionMinutos" class="text-danger"></span></div>
+                <button class="btn btn-primary" type="submit">Guardar servicio</button>
+            </form>
+        </div></section>
+    </div>
+    <div class="col-lg-8">
+        <section class="card border-0 shadow-sm"><div class="card-body">
+            <div class="table-responsive"><table class="table align-middle">
+                <thead><tr><th>Nombre</th><th>Precio</th><th>Duración</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var servicio in servicios)
+                {
+                    <tr>
+                        <td>@servicio.Nombre</td><td>@servicio.Precio.ToString("C")</td><td>@servicio.DuracionMinutos min</td>
+                        <td class="text-end"><form asp-action="Eliminar" method="post"><input type="hidden" name="id" value="@servicio.Id" /><button class="btn btn-sm btn-outline-danger" type="submit">Eliminar</button></form></td>
+                    </tr>
+                }
+                @if (servicios.Count == 0) { <tr><td colspan="4" class="text-center text-secondary py-4">No hay servicios registrados.</td></tr> }
+                </tbody>
+            </table></div>
+        </div></section>
+    </div>
+</div>

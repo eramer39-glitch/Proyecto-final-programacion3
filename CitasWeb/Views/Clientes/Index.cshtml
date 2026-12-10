@@ -1,0 +1,49 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Clientes";
+    var clientes = (IReadOnlyList<Cliente>)ViewBag.Clientes;
+}
+
+<div class="mb-4"><h1 class="h2 mb-1">Clientes</h1><p class="text-secondary mb-0">Administra tus contactos.</p></div>
+<div class="row g-4">
+    <div class="col-lg-4">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5 mb-3">@(Model.Id == 0 ? "Nuevo cliente" : "Editar cliente")</h2>
+                <form asp-action="Guardar" method="post">
+                    <input asp-for="Id" type="hidden" />
+                    <div class="mb-3"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" autocomplete="name" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="Telefono" class="form-label"></label><input asp-for="Telefono" class="form-control" autocomplete="tel" /><span asp-validation-for="Telefono" class="text-danger"></span></div>
+                    <div class="mb-3"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control" type="email" autocomplete="email" /><span asp-validation-for="Correo" class="text-danger"></span></div>
+                    <button class="btn btn-primary" type="submit">@(Model.Id == 0 ? "Guardar cliente" : "Guardar cambios")</button>
+                    @if (Model.Id != 0) { <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a> }
+                </form>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-8">
+        <section class="card border-0 shadow-sm">
+            <div class="card-body">
+                <form asp-action="Index" method="get" class="row g-2 mb-3">
+                    <div class="col"><input class="form-control" name="busqueda" value="@ViewBag.Busqueda" placeholder="Buscar por nombre o teléfono" /></div>
+                    <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Buscar</button></div>
+                </form>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th></th></tr></thead>
+                        <tbody>
+                        @foreach (var cliente in clientes)
+                        {
+                            <tr>
+                                <td>@cliente.Nombre</td><td>@cliente.Telefono</td><td>@cliente.Correo</td>
+                                <td class="text-end"><a asp-action="Index" asp-route-editar="@cliente.Id" class="btn btn-sm btn-outline-secondary">Editar</a></td>
+                            </tr>
+                        }
+                        @if (clientes.Count == 0) { <tr><td colspan="4" class="text-center text-secondary py-4">No hay clientes registrados.</td></tr> }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
